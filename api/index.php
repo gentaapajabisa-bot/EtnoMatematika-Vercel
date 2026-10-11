@@ -9,14 +9,6 @@ $data = [
         'keterangan' => 'p = panjang, l = lebar, dan t = tinggi.',
         'budaya' => 'Dalam materi etnomatematika Keraton Yogyakarta, contoh benda yang diamati adalah peti penyimpanan dan kaca penyimpanan baju adat. Amati panjang, lebar, dan tinggi benda untuk memahami bentuk balok.'
     ],
-    'kubus' => [
-        'nama' => 'Kubus', 'ikon' => '⬜',
-        'deskripsi' => 'Kubus adalah bangun ruang tiga dimensi yang memiliki enam sisi berbentuk persegi dengan ukuran sama besar. Kubus juga dikenal sebagai bidang enam beraturan.',
-        'sifat' => ['Memiliki 6 sisi persegi yang sama besar.', 'Memiliki 12 rusuk yang sama panjang.', 'Memiliki 8 titik sudut.', 'Semua sudutnya siku-siku (90°).'],
-        'rumus' => ['Volume' => 'V = s × s × s = s³', 'Luas permukaan' => 'L = 6 × s²'],
-        'keterangan' => 's = panjang rusuk kubus.',
-        'budaya' => 'Gunakan benda yang mendekati bentuk kubus, misalnya dadu atau kotak kecil yang panjang, lebar, dan tingginya sama. Ukur rusuknya untuk memperkirakan volume.'
-    ],
     'tabung' => [
         'nama' => 'Tabung', 'ikon' => '▮',
         'deskripsi' => 'Tabung adalah bangun ruang tiga dimensi dengan dua bidang lingkaran yang sama besar dan sejajar, serta satu sisi lengkung yang disebut selimut tabung.',
@@ -36,11 +28,14 @@ $data = [
 ];
 $questions = [
     ['q'=>'Berapa jumlah sisi pada balok?', 'opts'=>['4 sisi','6 sisi','8 sisi'], 'answer'=>1, 'why'=>'Balok memiliki 6 sisi.'],
-    ['q'=>'Ciri utama kubus adalah...', 'opts'=>['Semua rusuk sama panjang','Memiliki alas lingkaran','Tidak memiliki titik sudut'], 'answer'=>0, 'why'=>'Kubus memiliki 12 rusuk yang sama panjang.'],
     ['q'=>'Rumus volume balok adalah...', 'opts'=>['π × r² × t','p × l × t','6 × s²'], 'answer'=>1, 'why'=>'Volume balok diperoleh dari panjang × lebar × tinggi.'],
     ['q'=>'Tabung memiliki berapa titik sudut?', 'opts'=>['0','2','8'], 'answer'=>0, 'why'=>'Tabung tidak memiliki titik sudut.'],
     ['q'=>'Rumus luas alas prisma segitiga adalah...', 'opts'=>['a × t','½ × a × ts','π × r²'], 'answer'=>1, 'why'=>'Luas segitiga adalah ½ × alas × tinggi segitiga.'],
-    ['q'=>'Jika sisi kubus 3 cm, berapa volumenya?', 'opts'=>['9 cm³','18 cm³','27 cm³'], 'answer'=>2, 'why'=>'V = 3 × 3 × 3 = 27 cm³.']
+    ['q'=>'Sebuah peti penyimpanan berbentuk balok memiliki panjang 40 cm, lebar 30 cm, dan tinggi 25 cm. Volume peti tersebut adalah ....', 'opts'=>['20.000 cm³','25.000 cm³','30.000 cm³','35.000 cm³'], 'answer'=>2, 'why'=>'Volume balok = p × l × t = 40 × 30 × 25 = 30.000 cm³.'],
+    ['q'=>'Berdasarkan sifat-sifatnya, balok memiliki jumlah titik sudut sebanyak ....', 'opts'=>['6','8','10','12'], 'answer'=>1, 'why'=>'Balok memiliki 8 titik sudut.'],
+    ['q'=>'Sebuah kuluk berbentuk menyerupai tabung memiliki jari-jari 7 cm dan tinggi 15 cm. Volume kuluk tersebut adalah .... Gunakan π = 22/7.', 'opts'=>['1.540 cm³','1.960 cm³','2.310 cm³','2.520 cm³'], 'answer'=>2, 'why'=>'Volume tabung = π × r² × t = 22/7 × 7 × 7 × 15 = 2.310 cm³.'],
+    ['q'=>'Berdasarkan materi, tabung memiliki ....', 'opts'=>['3 sisi, 2 rusuk, dan tidak memiliki titik sudut','4 sisi, 4 rusuk, dan 2 titik sudut','6 sisi, 12 rusuk, dan 8 titik sudut','5 sisi, 9 rusuk, dan 6 titik sudut'], 'answer'=>0, 'why'=>'Tabung memiliki 3 sisi, 2 rusuk lengkung, dan tidak memiliki titik sudut.'],
+    ['q'=>'Sebuah joli jempana berbentuk prisma segitiga memiliki alas segitiga dengan panjang 12 cm dan tinggi 8 cm. Jika panjang prisma 20 cm, volumenya adalah ....', 'opts'=>['640 cm³','720 cm³','960 cm³','1.120 cm³'], 'answer'=>2, 'why'=>'Luas alas = ½ × 12 × 8 = 48 cm². Volume prisma = 48 × 20 = 960 cm³.']
 ];
 $score = null; $feedback = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['quiz'])) {
@@ -59,13 +54,13 @@ function e($value) { return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Media pembelajaran etnomatematika untuk mengenal balok, kubus, tabung, dan prisma segitiga melalui budaya.">
-    <title>EtnoMatematika | Belajar dari Budaya</title>
+    <meta name="description" content="Media pembelajaran etnomatematika untuk mengenal balok, tabung, dan prisma segitiga melalui budaya.">
+    <title>Bangun Ruang Etnomatematika | Belajar dari Budaya</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-    <a class="brand" href="index.php">Etno<span>Matematika</span></a>
+    <a class="brand" href="index.php">Bangun Ruang <span>Etnomatematika</span></a>
     <nav aria-label="Navigasi utama">
         <a href="index.php#beranda">Beranda</a><a href="index.php#materi">Materi</a><a href="index.php#latihan">Latihan</a><a href="index.php#tentang">Tentang</a>
     </nav>
@@ -74,7 +69,7 @@ function e($value) { return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'
     <section class="hero" id="beranda">
         <div class="hero-copy">
             <span class="eyebrow">BELAJAR MATEMATIKA BERBASIS BUDAYA</span>
-            <h1>Matematika dekat dengan <em>kehidupan kita.</em></h1>
+            <h1>Bangun Ruang <em>Etnomatematika.</em></h1>
             <p>Kenali bangun ruang melalui benda, kerajinan, dan budaya di sekitar. Pelajari pengertian, sifat, rumus, serta contoh pengamatannya.</p>
             <a class="btn" href="#materi">Mulai Belajar <span aria-hidden="true">→</span></a>
             <a class="text-link" href="#latihan">Coba latihan</a>
@@ -86,10 +81,9 @@ function e($value) { return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'
     </section>
 
     <section class="section" id="materi">
-        <div class="section-heading"><span class="eyebrow">01 / MATERI</span><h2>Kenali empat bangun ruang</h2><p>Materi dirangkum dari dokumen yang kamu kirim. Pilih kartu untuk membaca pengertian, sifat, rumus, dan hubungan dengan budaya.</p></div>
+        <div class="section-heading"><span class="eyebrow">01 / MATERI</span><h2>Kenali tiga bangun ruang</h2><p>Materi dirangkum dari dokumen yang kamu kirim. Pilih kartu untuk membaca pengertian, sifat, rumus, dan hubungan dengan budaya.</p></div>
         <div class="material-grid">
             <a class="material-card" href="?bangun=balok#detail"><div class="shape shape-balok">▰</div><span class="card-tag">BANGUN RUANG</span><h3>Balok</h3><p>Peti penyimpanan dan kaca penyimpanan baju adat.</p><span class="card-action">Pelajari balok ↗</span></a>
-            <a class="material-card" href="?bangun=kubus#detail"><div class="shape shape-kubus">⬜</div><span class="card-tag">BANGUN RUANG</span><h3>Kubus</h3><p>Bangun dengan enam sisi persegi yang sama besar.</p><span class="card-action">Pelajari kubus ↗</span></a>
             <a class="material-card" href="?bangun=tabung#detail"><div class="shape shape-tabung">▮</div><span class="card-tag">BANGUN RUANG</span><h3>Tabung</h3><p>Kuluk atau mahkota penutup kepala pengantin pria.</p><span class="card-action">Pelajari tabung ↗</span></a>
             <a class="material-card" href="?bangun=prisma#detail"><div class="shape shape-prisma">△</div><span class="card-tag">BANGUN RUANG</span><h3>Prisma Segitiga</h3><p>Amati bentuk bagian pada joli jempana atau tandu.</p><span class="card-action">Pelajari prisma ↗</span></a>
         </div>
@@ -110,7 +104,7 @@ function e($value) { return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'
     <?php endif; ?>
 
     <section class="section quiz-section" id="latihan">
-        <div class="section-heading"><span class="eyebrow">02 / LATIHAN</span><h2>Uji pemahamanmu</h2><p>Jawab enam pertanyaan. Setelah diperiksa, nilai dan pembahasan akan ditampilkan.</p></div>
+        <div class="section-heading"><span class="eyebrow">02 / LATIHAN</span><h2>Uji pemahamanmu</h2><p>Jawab sembilan pertanyaan tentang balok, tabung, dan prisma segitiga. Setelah diperiksa, nilai dan pembahasan akan ditampilkan.</p></div>
         <?php if ($score !== null): ?><div class="score-card"><div class="score-number"><?=$score?>/<?=count($questions)?></div><div><h3><?=$score===count($questions)?'Hebat! Semua jawaban benar.':($score>=4?'Bagus, kamu sudah cukup memahami materi!':'Tetap semangat, baca lagi materi lalu coba kembali.')?></h3><p>Nilai latihan: <strong><?=round($score/count($questions)*100)?>/100</strong></p></div></div><?php endif; ?>
         <form class="quiz-form" method="post" action="index.php#latihan"><input type="hidden" name="quiz" value="1">
             <?php foreach ($questions as $i=>$question): ?><fieldset class="question"><legend><span class="question-number">SOAL <?=$i+1?></span><?=e($question['q'])?></legend><div class="options"><?php foreach ($question['opts'] as $j=>$option): ?><label class="option"><input type="radio" name="answer[<?=$i?>]" value="<?=$j?>" <?=isset($feedback[$i]) && $feedback[$i]['chosen']===(string)$j?'checked':''?>><span><?=e($option)?></span></label><?php endforeach; ?></div><?php if (isset($feedback[$i])): ?><div class="answer-note <?=$feedback[$i]['correct']?'correct':'incorrect'?>"><strong><?=$feedback[$i]['correct']?'✓ Benar!':'Belum tepat.'?></strong> <?=e($feedback[$i]['why'])?></div><?php endif; ?></fieldset><?php endforeach; ?>
@@ -119,6 +113,6 @@ function e($value) { return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'
     </section>
     <section class="about" id="tentang"><div><span class="eyebrow">03 / TENTANG</span><h2>Budaya bisa menjadi pintu masuk untuk belajar matematika.</h2></div><p>Etnomatematika menghubungkan konsep matematika dengan aktivitas dan benda dalam budaya. Contoh budaya pada halaman ini mengikuti rangkuman materi yang diberikan. Bentuk benda nyata dapat memiliki detail yang berbeda, sehingga contoh digunakan untuk pengamatan, bukan berarti seluruh benda pasti tepat menyerupai bangun ruang tersebut.</p></section>
 </main>
-<footer><a class="brand footer-brand" href="index.php">Etno<span>Matematika</span></a><p>Media pembelajaran bangun ruang berbasis budaya · 2026</p><a href="#beranda">Kembali ke atas ↑</a></footer>
+<footer><a class="brand footer-brand" href="index.php">Bangun Ruang <span>Etnomatematika</span></a><p>Media pembelajaran bangun ruang berbasis budaya · 2026</p><a href="#beranda">Kembali ke atas ↑</a></footer>
 </body>
 </html>
