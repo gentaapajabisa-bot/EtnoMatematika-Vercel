@@ -92,3 +92,23 @@ footer p a{color:#e6bd83}
 /* Urutan latar: foto sendiri, foto Wikimedia, lalu ilustrasi Keraton */
 body::before{background:linear-gradient(rgba(251,246,234,.45),rgba(251,246,234,.45)),url("assets/keraton.jpg") center bottom/cover no-repeat,url("https://commons.wikimedia.org/wiki/Special:FilePath/Kraton_Yogyakarta_Pagelaran.jpg?width=1600") center/cover no-repeat,url("assets/keraton.svg") center bottom/cover no-repeat}
 .section.quiz-section{background:rgba(251,246,234,.45)}
+
+/* Mode bertahap: satu langkah per layar */
+.bertahap header nav{display:none}
+.bertahap .sembunyi,.question[hidden],.stepper[hidden],.pager[hidden],.q-nav[hidden],.q-nav [hidden]{display:none!important}
+.stepper{position:relative;display:flex;gap:6px;max-width:1100px;margin:16px auto 0;padding:10px;overflow-x:auto;background:#fffdf8;border:1px solid #e3d5b8;border-radius:16px}
+.stepper button{flex:1;min-width:92px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:10px;background:none;padding:6px;font:inherit;font-size:12px;font-weight:700;color:#26372b;cursor:pointer}
+.stepper i{width:28px;height:28px;line-height:28px;border-radius:50%;background:#efe3c8;font-style:normal}
+.stepper .selesai i{background:#4f8a52;color:#fff}
+.stepper .aktif{background:#f6e7c9}.stepper .aktif i{background:#8c2f25;color:#fff}
+.stepper button:disabled{opacity:.4;cursor:not-allowed}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;max-width:850px;margin:24px auto;padding:14px 18px;background:#fffdf8;border:1px solid #e3d5b8;border-radius:16px;font-size:13px;font-weight:700}
+.pager p{flex-basis:100%;margin:0;text-align:center;color:#8c2f25}.pager p:empty{display:none}
+.pager .btn,.q-nav .btn{border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn.alt{background:#efe3c8;color:#26372b}
+.pager .btn:disabled,.q-nav .btn:disabled{opacity:.4;cursor:not-allowed}
+.q-nav{display:flex;justify-content:space-between;gap:10px;margin:0 0 14px}
+.bertahap .detail-panel,.bertahap .about{margin-top:20px}
+@media(max-width:1240px){.stepper,.pager{margin-left:3%;margin-right:3%}}
+@media(max-width:600px){.stepper button{min-width:64px}.pager #pos{display:none}}
+.stepper{flex-wrap:nowrap}.stepper button{flex:1 0 auto}#retry[hidden]{display:none}

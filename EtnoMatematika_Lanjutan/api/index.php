@@ -99,7 +99,7 @@ function e($value) { return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Media pembelajaran etnomatematika untuk mengenal balok, tabung, dan prisma segitiga melalui budaya.">
     <title>Bangun Ruang Etnomatematika | Belajar dari Budaya</title>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header>
@@ -108,14 +108,14 @@ function e($value) { return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'
         <a href="index.php#beranda">Beranda</a><a href="index.php#petunjuk">Petunjuk</a><a href="index.php#materi">Materi</a><a href="index.php#latihan">Latihan</a><a href="index.php#tentang">Tentang</a>
     </nav>
 </header>
+<nav class="stepper" id="stepper" aria-label="Langkah belajar" hidden></nav>
 <main>
-    <section class="hero" id="beranda">
+    <section class="hero" id="beranda" data-title="Beranda">
         <div class="hero-copy">
             <span class="eyebrow">SUGENG RAWUH · BELAJAR BERSAMA BUDAYA JOGJA</span>
             <h1>Bangun Ruang <em>Etnomatematika.</em></h1>
             <p>Kenali bangun ruang melalui benda, kerajinan, dan budaya di sekitar. Pelajari pengertian, sifat, rumus, serta contoh pengamatannya.</p>
-            <a class="btn" href="#materi">Mulai Belajar <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="#latihan">Coba latihan</a>
+            <a class="btn" href="#petunjuk">Mulai Belajar <span aria-hidden="true">→</span></a>
         </div>
         <div class="hero-card">
             <img src="assets/peti.jpg" alt="Peti kayu berukir sebagai contoh bentuk balok">
@@ -123,58 +123,50 @@ function e($value) { return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'
         </div>
     </section>
 
-    <div class="ikon-strip"><?php foreach (['tugu'=>'Tugu Jogja','gunungan'=>'Gunungan','blangkon'=>'Blangkon','gong'=>'Gong','joglo'=>'Joglo','andong'=>'Andong','kawung'=>'Batik Kawung'] as $k=>$nama): ?><figure><?=ikon($k)?><figcaption><?=$nama?></figcaption></figure><?php endforeach; ?></div>
+    <div class="ikon-strip" data-with="beranda"><?php foreach (['tugu'=>'Tugu Jogja','gunungan'=>'Gunungan','blangkon'=>'Blangkon','gong'=>'Gong','joglo'=>'Joglo','andong'=>'Andong','kawung'=>'Batik Kawung'] as $k=>$nama): ?><figure><?=ikon($k)?><figcaption><?=$nama?></figcaption></figure><?php endforeach; ?></div>
 
-    <section class="section guide" id="petunjuk">
-        <div class="section-heading"><?=ikon('blangkon','heading-icon')?><span class="eyebrow">01 / PETUNJUK PENGGUNAAN</span><h2>Cara belajar di web ini</h2></div>
+    <section class="section guide" id="petunjuk" data-title="Petunjuk">
+        <div class="section-heading"><?=ikon('blangkon','heading-icon')?><span class="eyebrow">PETUNJUK PENGGUNAAN</span><h2>Cara belajar di web ini</h2></div>
         <ol class="steps">
-            <li><?=ikon('tugu')?><h3>Pilih materi</h3><p>Klik kartu Balok, Tabung, atau Prisma Segitiga.</p></li>
-            <li><?=ikon('joglo')?><h3>Amati dan pelajari</h3><p>Lihat foto benda budaya, lalu baca sifat dan rumusnya.</p></li>
-            <li><?=ikon('kawung')?><h3>Simak contoh soal</h3><p>Buka pembahasan setelah kamu mencoba menghitung sendiri.</p></li>
-            <li><?=ikon('gong')?><h3>Kerjakan latihan</h3><p>Pilih satu jawaban. Umpan balik langsung muncul dan jawaban terkunci. Tekan “Ulangi latihan” untuk mencoba lagi.</p></li>
+            <li><?=ikon('tugu')?><h3>Ikuti urutannya</h3><p>Tekan “Lanjut” untuk membuka langkah berikutnya, satu per satu.</p></li>
+            <li><?=ikon('joglo')?><h3>Pelajari materi</h3><p>Balok, lalu Tabung, lalu Prisma Segitiga. Amati foto, sifat, dan rumusnya.</p></li>
+            <li><?=ikon('kawung')?><h3>Simak contoh soal</h3><p>Coba hitung sendiri, lalu buka pembahasannya.</p></li>
+            <li><?=ikon('gong')?><h3>Kerjakan latihan</h3><p>Soal muncul satu per satu. Jawab dulu untuk membuka soal berikutnya.</p></li>
         </ol>
     </section>
 
-    <section class="section" id="materi">
-        <div class="section-heading"><?=ikon('joglo','heading-icon')?><span class="eyebrow">02 / MATERI</span><h2>Kenali tiga bangun ruang</h2><p>Pilih kartu untuk membaca pengertian, sifat, rumus, contoh soal, dan hubungannya dengan budaya.</p></div>
-        <div class="material-grid">
-            <a class="material-card" href="?bangun=balok#detail"><img class="shape" src="assets/peti.jpg" alt="Peti kayu berukir"><span class="card-tag">BANGUN RUANG</span><h3>Balok</h3><p>Peti penyimpanan dan kaca penyimpanan baju adat.</p><span class="card-action">Pelajari balok ↗</span></a>
-            <a class="material-card" href="?bangun=tabung#detail"><img class="shape" src="assets/kuluk.jpg" alt="Kuluk"><span class="card-tag">BANGUN RUANG</span><h3>Tabung</h3><p>Kuluk atau mahkota penutup kepala pengantin pria.</p><span class="card-action">Pelajari tabung ↗</span></a>
-            <a class="material-card" href="?bangun=prisma#detail"><img class="shape" src="assets/joli.jpg" alt="Atap joli jempana"><span class="card-tag">BANGUN RUANG</span><h3>Prisma Segitiga</h3><p>Amati bentuk bagian pada joli jempana atau tandu.</p><span class="card-action">Pelajari prisma ↗</span></a>
-        </div>
-    </section>
-
-    <?php if (isset($data[$bangun])): $item = $data[$bangun]; ?>
-    <section class="detail-panel" id="detail">
+    <?php $urut = 0; foreach ($data as $bangun => $item): $urut++; ?>
+    <section class="detail-panel" id="<?=$bangun?>" data-title="<?=e($item['nama'])?>">
         <div class="detail-visual"><img src="assets/<?=e($item['foto'])?>" alt="<?=e($item['alt'])?>"><span>CONTOH PENGAMATAN ETNOMATEMATIKA</span><?=gambar('svg:'.$bangun)?><div class="side-icons"><?php foreach (['gunungan','tugu','blangkon','gong','joglo','andong'] as $k) echo ikon($k); ?></div></div>
         <div class="detail-copy">
-            <span class="eyebrow">MATERI PILIHAN</span><h2><?=e($item['nama'])?></h2><p><?=e($item['deskripsi'])?></p>
+            <span class="eyebrow">MATERI <?=$urut?> DARI <?=count($data)?></span><h2><?=e($item['nama'])?></h2><p><?=e($item['deskripsi'])?></p>
             <h3>Sifat-sifat</h3><ul class="property-list"><?php foreach ($item['sifat'] as $sifat): ?><li><?=e($sifat)?></li><?php endforeach; ?></ul>
             <h3>Rumus penting</h3><div class="formula-list"><?php foreach ($item['rumus'] as $label=>$rumus): ?><div class="formula"><small><?=e($label)?></small><strong><?=e($rumus)?></strong></div><?php endforeach; ?></div>
             <p class="formula-note"><?=e($item['keterangan'])?></p>
             <h3>Hubungan dengan budaya sekitar</h3><p><?=e($item['budaya'])?></p>
             <h3>Contoh soal</h3><?php foreach ($item['contoh'] as $n=>$c): ?><div class="example"><p><strong>Contoh <?=$n+1?>.</strong> <?=e($c[0])?></p><details><summary>Lihat pembahasan</summary><?php foreach ($c[1] as $baris): ?><div><?=e($baris)?></div><?php endforeach; ?></details></div><?php endforeach; ?>
-            <a class="btn" href="index.php#materi">Pilih materi lain</a> <a class="text-link" href="#latihan">Lanjut ke latihan</a>
         </div>
     </section>
-    <?php endif; ?>
+    <?php endforeach; ?>
 
-    <section class="section quiz-section" id="latihan">
+    <section class="section quiz-section" id="latihan" data-title="Latihan">
         <?php foreach (['left','right'] as $sisi): ?><div class="rail rail-<?=$sisi?>" aria-hidden="true"><?php foreach (['gunungan','tugu','kawung','blangkon','gong','andong','joglo','gunungan','tugu','kawung','blangkon','gong'] as $k) echo ikon($k); ?></div><?php endforeach; ?>
-        <div class="section-heading"><?=ikon('gong','heading-icon')?><span class="eyebrow">03 / LATIHAN</span><h2>Uji pemahamanmu</h2><p>Jawab sembilan pertanyaan tentang balok, tabung, dan prisma segitiga. Setiap jawaban langsung diberi umpan balik dan pembahasan.</p></div>
+        <div class="section-heading"><?=ikon('gong','heading-icon')?><span class="eyebrow">LATIHAN</span><h2>Uji pemahamanmu</h2><p>Jawab sembilan pertanyaan tentang balok, tabung, dan prisma segitiga. Setiap jawaban langsung diberi umpan balik dan pembahasan.</p></div>
         <?php if ($score !== null): ?><div class="score-card"><div class="score-number"><?=$score?>/<?=count($questions)?></div><div><h3><?=$score===count($questions)?'Hebat! Semua jawaban benar.':($score>=6?'Bagus, kamu sudah cukup memahami materi!':'Tetap semangat, baca lagi materi lalu coba kembali.')?></h3><p>Nilai latihan: <strong><?=round($score/count($questions)*100)?>/100</strong></p></div></div><?php endif; ?>
         <div class="progress" id="progress" hidden><?=ikon('andong')?><div><strong id="progress-text">Terjawab 0 dari <?=count($questions)?></strong><div class="bar"><i id="bar"></i></div></div></div>
         <form class="quiz-form" method="post" action="index.php#latihan"><input type="hidden" name="quiz" value="1">
             <?php foreach ($questions as $i=>$question): ?><fieldset class="question" data-answer="<?=$question['answer']?>" data-why="<?=e($question['why'])?>"><legend><span class="question-number">SOAL <?=$i+1?></span><?=e($question['q'])?></legend><div class="q-figure"><?=gambar($question['img'])?></div><details class="hint"><summary>Butuh petunjuk?</summary><?=e($question['hint'])?></details><div class="options"><?php foreach ($question['opts'] as $j=>$option): ?><label class="option"><input type="radio" name="answer[<?=$i?>]" value="<?=$j?>" <?=isset($feedback[$i]) && $feedback[$i]['chosen']===(string)$j?'checked':''?>><span><?=e($option)?></span></label><?php endforeach; ?></div><?php if (isset($feedback[$i])): ?><div class="answer-note <?=$feedback[$i]['correct']?'correct':'incorrect'?>"><strong><?=$feedback[$i]['correct']?'✓ Benar!':'Belum tepat.'?></strong> <?=e($feedback[$i]['why'])?></div><?php endif; ?><div class="live" aria-live="polite"></div></fieldset><?php endforeach; ?>
+            <div class="q-nav" id="q-nav" hidden><button type="button" class="btn alt" id="q-prev">← Soal sebelumnya</button><button type="button" class="btn" id="q-next">Soal berikutnya →</button></div>
             <div class="result" id="result" aria-live="polite" hidden></div>
             <button class="btn submit-btn" type="submit" id="submit">Periksa Semua Jawaban →</button>
             <a class="btn" id="retry" href="index.php#latihan">↻ Ulangi latihan</a>
         </form>
     </section>
-    <section class="about" id="tentang"><div><span class="eyebrow">04 / TENTANG</span><h2>Budaya bisa menjadi pintu masuk untuk belajar matematika.</h2></div><p>Etnomatematika menghubungkan konsep matematika dengan aktivitas dan benda dalam budaya. Contoh budaya pada halaman ini diambil dari lingkungan budaya Yogyakarta. Bentuk benda nyata dapat memiliki detail yang berbeda, sehingga contoh digunakan untuk pengamatan, bukan berarti seluruh benda pasti tepat menyerupai bangun ruang tersebut.</p></section>
+    <section class="about" id="tentang" data-title="Tentang"><div><span class="eyebrow">TENTANG</span><h2>Budaya bisa menjadi pintu masuk untuk belajar matematika.</h2></div><p>Etnomatematika menghubungkan konsep matematika dengan aktivitas dan benda dalam budaya. Contoh budaya pada halaman ini diambil dari lingkungan budaya Yogyakarta. Bentuk benda nyata dapat memiliki detail yang berbeda, sehingga contoh digunakan untuk pengamatan, bukan berarti seluruh benda pasti tepat menyerupai bangun ruang tersebut.</p></section>
+    <div class="pager" id="pager" hidden><button type="button" class="btn alt" id="prev">← Kembali</button><span id="pos"></span><button type="button" class="btn" id="next">Lanjut →</button><p id="lock-note"></p></div>
 </main>
 <div class="batik" aria-hidden="true"><?php for ($i=0;$i<24;$i++) echo ikon($i%2 ? 'gunungan' : 'kawung'); ?></div>
-<footer><a class="brand footer-brand" href="index.php">Bangun Ruang <span>Etnomatematika</span></a><p>Media pembelajaran bangun ruang berbasis budaya · 2026 · <a href="https://commons.wikimedia.org/wiki/File:Kraton_Yogyakarta_Pagelaran.jpg" target="_blank" rel="noopener">Sumber foto latar: Wikimedia Commons</a></p><a href="#beranda">Kembali ke atas ↑</a></footer>
+<footer><a class="brand footer-brand" href="index.php">Bangun Ruang <span>Etnomatematika</span></a><p>Media pembelajaran bangun ruang berbasis budaya · 2026 · <a href="https://commons.wikimedia.org/wiki/File:Kraton_Yogyakarta_Pagelaran.jpg" target="_blank" rel="noopener">Sumber foto latar: Wikimedia Commons</a></p><a href="#beranda">Kembali ke Beranda</a></footer>
 <script>
 (function () {
     var qs = [].slice.call(document.querySelectorAll('.question'));
@@ -236,6 +228,89 @@ function e($value) { return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'
         });
     });
     update();
+})();
+</script>
+<script>
+(function () {
+    var steps = [].slice.call(document.querySelectorAll('[data-title]'));
+    var qs = [].slice.call(document.querySelectorAll('.question'));
+    var stepper = document.getElementById('stepper'), pager = document.getElementById('pager');
+    var prev = document.getElementById('prev'), next = document.getElementById('next');
+    var quiz = steps.findIndex(function (s) { return s.id === 'latihan'; });
+    var cur = 0, max = 0, q = 0;
+    try { max = Math.min(+sessionStorage.getItem('langkah') || 0, quiz); } catch (e) {}
+
+    document.body.classList.add('bertahap');
+    stepper.hidden = pager.hidden = false;
+    document.getElementById('q-nav').hidden = false;
+
+    var tabs = steps.map(function (s, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.innerHTML = '<i>' + (i + 1) + '</i><span></span>';
+        b.querySelector('span').textContent = s.getAttribute('data-title');
+        b.addEventListener('click', function () { go(i, true); });
+        stepper.appendChild(b);
+        return b;
+    });
+
+    function answered(el) { return el.classList.contains('is-right') || el.classList.contains('is-wrong'); }
+    function allDone() { return qs.every(answered); }
+
+    function paint() {
+        tabs.forEach(function (b, i) {
+            b.disabled = i > max;
+            b.className = i === cur ? 'aktif' : i < max ? 'selesai' : '';
+            if (i === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        });
+        var locked = cur === quiz && !allDone();
+        prev.disabled = cur === 0;
+        document.getElementById('retry').hidden = !allDone();
+        next.disabled = locked;
+        next.style.visibility = cur === steps.length - 1 ? 'hidden' : '';
+        document.getElementById('pos').textContent = 'Langkah ' + (cur + 1) + ' dari ' + steps.length;
+        document.getElementById('lock-note').textContent = locked ? 'Jawab semua soal untuk membuka langkah berikutnya.' : '';
+        qs.forEach(function (el, i) { el.hidden = i !== q; });
+        document.getElementById('q-prev').disabled = q === 0;
+        var qn = document.getElementById('q-next');
+        qn.hidden = q === qs.length - 1;
+        qn.disabled = !answered(qs[q]);
+    }
+
+    function go(i, scroll) {
+        if (i < 0 || i >= steps.length || i > max) return;
+        cur = i;
+        steps.forEach(function (s, k) { s.classList.toggle('sembunyi', k !== i); });
+        document.querySelectorAll('[data-with]').forEach(function (el) {
+            el.classList.toggle('sembunyi', el.getAttribute('data-with') !== steps[i].id);
+        });
+        paint();
+        var tab = tabs[i];
+        stepper.scrollLeft = tab.offsetLeft - stepper.clientWidth / 2 + tab.clientWidth / 2;
+        if (scroll) window.scrollTo(0, 0);
+    }
+
+    function forward() {
+        if (cur === quiz && !allDone()) return;
+        max = Math.max(max, cur + 1);
+        try { sessionStorage.setItem('langkah', max); } catch (e) {}
+        go(cur + 1, true);
+    }
+
+    next.addEventListener('click', forward);
+    prev.addEventListener('click', function () { go(cur - 1, true); });
+    document.getElementById('q-next').addEventListener('click', function () { q++; paint(); });
+    document.getElementById('q-prev').addEventListener('click', function () { q--; paint(); });
+    qs.forEach(function (el) { el.addEventListener('change', paint); });
+    document.getElementById('retry').addEventListener('click', function () { q = 0; paint(); });
+    document.addEventListener('click', function (ev) {
+        var a = ev.target.closest('a');
+        if (!a || a.id === 'retry') return;
+        var href = a.getAttribute('href') || '';
+        if (a.classList.contains('brand') || href === '#beranda') { ev.preventDefault(); go(0, true); }
+        else if (href === '#petunjuk') { ev.preventDefault(); forward(); }
+    });
+    go(0, false);
 })();
 </script>
 </body>
