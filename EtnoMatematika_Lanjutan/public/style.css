@@ -10,3 +10,85 @@
 .formula-list .formula strong{font-size:15px;overflow-wrap:anywhere}
 .formula-note{font-size:13px;color:#687268}
 @media(max-width:800px){.material-grid{grid-template-columns:1fr}.formula-list{grid-template-columns:1fr}}
+
+
+/* ===== Revisi: nuansa budaya Jogja ===== */
+body{background-color:#fbf6ea;background-image:radial-gradient(#b47a3514 1.5px,transparent 1.6px);background-size:22px 22px}
+header{border-bottom:4px solid #b47a35}
+.brand{display:flex;align-items:center;gap:8px}
+.ikon{width:40px;height:40px;flex:none}
+.brand .ikon{color:#8c2f25;width:32px;height:32px}
+.hero{position:relative}
+.hero h1 em{color:#8c2f25}
+.hero h1{overflow-wrap:anywhere}
+.hero>div{min-width:0}
+.hero-card{border:3px double #b47a35}
+.caption-icon .ikon{width:30px;height:30px}
+.ikon-strip{display:flex;flex-wrap:wrap;justify-content:space-around;gap:14px;margin:0 6%;padding:18px;background:#5a2119;color:#f2cd85;border-radius:18px;border:3px double #e6bd83}
+.ikon-strip figure{margin:0;text-align:center;font-size:12px;font-weight:700}
+.ikon-strip .ikon{width:52px;height:52px}
+.heading-icon{display:block;margin:0 auto 8px;width:52px;height:52px;color:#8c2f25}
+.guide{padding-bottom:20px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;background:#fffdf8;border:1px solid #e3d5b8;border-top:5px solid #8c2f25;border-radius:14px;padding:18px;text-align:center;color:#8c2f25}
+.steps h3{color:#26372b;margin:8px 0 4px;font-size:16px}
+.steps h3::before{content:counter(s) ". "}
+.steps p{margin:0;color:#687268;font-size:13px}
+.material-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+img.shape{width:100%;height:170px;object-fit:cover;display:block}
+.detail-panel{align-items:start}
+.detail-visual img{height:auto;max-height:380px}
+.side-icons{display:flex;justify-content:space-around;color:#b47a35;opacity:.55;margin-top:24px}
+.side-icons .ikon{width:64px;height:64px}
+.diagram{display:block;width:100%;max-width:300px;height:auto;margin:10px auto;fill:none;stroke:#5a2119;stroke-width:2;stroke-linejoin:round}
+.diagram .f1{fill:#f2cd85}.diagram .f2{fill:#f8e3b8}.diagram .f3{fill:#d9a85a}
+.diagram text{fill:#26372b;stroke:none;font-size:13px;font-weight:700}
+.example{border:1px dashed #b47a35;background:#fdf7ea;border-radius:12px;padding:4px 16px 12px;margin:12px 0;font-size:14px}
+summary{cursor:pointer;font-weight:750;color:#8c2f25}
+.q-figure{margin:14px 0 8px;background:#f6efe0;border-radius:12px;padding:8px;text-align:center}
+.q-figure img{display:block;width:100%;height:220px;object-fit:contain}
+.q-figure .diagram{margin:0 auto}
+.hint{font-size:13px;color:#687268}
+.question legend{float:left}
+.question legend+*{clear:both}
+.question.is-right{border:2px solid #4f8a52}
+.question.is-wrong{border:2px solid #b35a43}
+.option.right{background:#e2f0df;border-color:#4f8a52;font-weight:700}
+.option.wrong{background:#f8e0d9;border-color:#b35a43}
+.live .answer-note{animation:muncul .35s ease-out}
+@keyframes muncul{from{opacity:0;transform:translateY(8px)}}
+.progress{position:sticky;top:80px;z-index:3;max-width:850px;margin:0 auto 16px;display:flex;gap:14px;align-items:center;padding:10px 18px;background:#5a2119;color:#fff;border-radius:12px;font-size:13px}
+.progress[hidden],.result[hidden],.submit-btn[hidden]{display:none}
+.progress>div{flex:1}.progress .ikon{color:#f2cd85}
+.bar{height:8px;border-radius:9px;background:#ffffff2b;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#f2cd85;transition:width .3s}
+.result{background:#314b32;color:#fff;border-radius:14px;padding:20px;margin:0 0 14px;font-size:18px;font-weight:750;text-align:center}
+.batik{display:flex;justify-content:space-between;overflow:hidden;padding:8px;background:#5a2119;color:#e6bd83}
+.batik .ikon{width:34px;height:34px}
+@media(max-width:800px){.material-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.progress{top:8px}header{position:static}html{scroll-padding-top:80px}.ikon-strip figure{width:72px}}
+
+.detail-visual{align-self:stretch;display:flex;flex-direction:column}
+.side-icons{flex:1;display:grid;grid-template-columns:repeat(2,1fr);justify-items:center;align-content:space-evenly;gap:28px}
+.quiz-section{position:relative}
+.rail{position:absolute;top:240px;bottom:60px;width:64px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;color:#b47a35;opacity:.4}
+.rail .ikon{width:48px;height:48px}.rail-left{left:30px}.rail-right{right:30px}
+@media(max-width:1100px){.rail{display:none}}
+@media(max-width:800px){.side-icons{display:none}}
+.brand{display:block}.brand .ikon{display:inline-block;vertical-align:-7px;margin-right:8px}@media(max-width:420px){header .brand{font-size:18px}}
+
+/* Latar foto Keraton Yogyakarta. assets/keraton.jpg (jika ada) dipakai lebih dulu */
+body{background:#efe3c8}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(251,246,234,.72),rgba(251,246,234,.72)),url("assets/keraton.jpg") center/cover no-repeat,url("https://commons.wikimedia.org/wiki/Special:FilePath/Kraton_Yogyakarta_Pagelaran.jpg?width=1600") center/cover no-repeat}
+main{max-width:none}
+main>*{max-width:1200px;margin-left:auto;margin-right:auto}
+.hero,.section-heading{background:rgba(255,253,248,.88);border-radius:20px}
+.hero{margin-top:24px;margin-bottom:24px}
+.section-heading{padding:22px;max-width:700px}
+.section.quiz-section{max-width:1200px;background:rgba(241,238,230,.55);border-radius:24px;padding-left:max(6%,calc((100% - 850px)/2));padding-right:max(6%,calc((100% - 850px)/2))}
+footer p a{color:#e6bd83}
+@media(max-width:1240px){main>.hero,main>.section,main>.detail-panel,main>.about,main>.ikon-strip{margin-left:3%;margin-right:3%}}
+.hero h1{font-size:clamp(34px,4.5vw,56px);overflow-wrap:normal;letter-spacing:-1.5px}
+
+/* Urutan latar: foto sendiri, foto Wikimedia, lalu ilustrasi Keraton */
+body::before{background:linear-gradient(rgba(251,246,234,.45),rgba(251,246,234,.45)),url("assets/keraton.jpg") center bottom/cover no-repeat,url("https://commons.wikimedia.org/wiki/Special:FilePath/Kraton_Yogyakarta_Pagelaran.jpg?width=1600") center/cover no-repeat,url("assets/keraton.svg") center bottom/cover no-repeat}
+.section.quiz-section{background:rgba(251,246,234,.45)}
